@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  --glass: rgba(255,255,255,0.65);
+  --glass-dark: rgba(20,24,30,0.45);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f6f8fb 0%, #ffffff 100%);
+  color: #0f1724;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* card / glass utilities */
+.card {
+  @apply rounded-4xl shadow-soft bg-white/60 backdrop-blur-md border border-white/30;
+}
+
+/* dark-mode friendly */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(180deg, #0b1020 0%, #071028 100%);
+    color: #e6eef8;
+  }
+  .card {
+    background: rgba(10,14,20,0.55);
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+}
